@@ -28,6 +28,9 @@ Login Page Should Be Open
 Main Page Should Be Open
     Get Title  ==  Ohtu Application main page
 
+Starting Page Should Be Open
+    Get Title  ==  Welcome to Ohtu Application!
+
 Register Page Should Be Open
     Get Title  ==  Register
 
@@ -36,3 +39,6 @@ Go To Login Page
 
 Go To Starting Page
     Go To  ${STARTING_URL}
+
+Go To Register Page
+    Go To  ${REGISTER_URL}
