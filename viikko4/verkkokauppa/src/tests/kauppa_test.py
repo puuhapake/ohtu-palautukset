@@ -110,5 +110,5 @@ class TestKauppa(unittest.TestCase):
         self.assertEqual(hash(tuote), hash(1))
         self.assertEqual(str(tuote), "maito")
 
-# This is a change 01
+# This is a change 02
 
