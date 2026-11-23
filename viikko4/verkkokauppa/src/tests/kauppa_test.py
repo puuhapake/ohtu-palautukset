@@ -109,3 +109,6 @@ class TestKauppa(unittest.TestCase):
         self.assertEqual(tuote, Tuote(1, "toinen nimi", 99))
         self.assertEqual(hash(tuote), hash(1))
         self.assertEqual(str(tuote), "maito")
+
+# This is a change 01
+
