@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import ANY, Mock
+from unittest.mock import ANY, Mock, call
 
 from kauppa import Kauppa
 from tuote import Tuote
@@ -66,3 +66,46 @@ class TestKauppa(unittest.TestCase):
         self.pankki_mock.tilisiirto.assert_called_with(
             "pekka", ANY, "12345", ANY, 5 + 0
         )
+
+    def test_uusi_asiointi_nollaa_edellisen_tiedot(self):
+        self.maksa_ostokset(1)
+
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(2)
+        self.kauppa.tilimaksu("pekka", "12345")
+        
+        self.assertEqual(
+            self.pankki_mock.tilisiirto.call_args_list,
+            [
+                call("pekka", 42, "12345", "33333-44455", 5),
+                call("pekka", 42, "12345", "33333-44455", 7)
+            ],
+        )
+
+    def test_jokaisella_maksutapahtumalla_on_uusi_viitenumero(self):
+        self.maksa_ostokset(1)
+        self.maksa_ostokset(2)
+
+        self.assertEqual(self.viitegeneraattori_mock.uusi.call_count, 2)
+
+    def test_poista_korista_palauttaa_tuotteen_varastoon(self):
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(1)
+        self.kauppa.lisaa_koriin(2)
+
+        self.kauppa.poista_korista(1)
+
+        self.varasto_mock.palauta_varastoon.assert_called_once_with(
+            self.tuotteet[1]
+        )
+        self.kauppa.tilimaksu("pekka", "12345")
+        self.pankki_mock.tilisiirto.assert_called_with(
+            "pekka", 42, "12345", "33333-44455", 7
+        )
+
+    def test_tuotevertailu_hashaus_ja_merkkijonoesitys(self):
+        tuote = self.tuotteet[1]
+
+        self.assertEqual(tuote, Tuote(1, "toinen nimi", 99))
+        self.assertEqual(hash(tuote), hash(1))
+        self.assertEqual(str(tuote), "maito")
