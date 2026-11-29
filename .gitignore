@@ -9,3 +9,4 @@ report.html
 browser/
 playwright-log.txt
 /viikko4/mock-demo
+.vscode/settings.json
