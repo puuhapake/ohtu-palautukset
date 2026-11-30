@@ -5,6 +5,9 @@ class Player:
 
 class TennisGame:
     def __init__(self, player1, player2):
+        if player1 == player2:
+            raise ValueError("Player names should be unique.")
+
         self.players = [
             Player(player1),
             Player(player2)
@@ -14,7 +17,7 @@ class TennisGame:
         for player in self.players:
             if player.name == name:
                 return player
-        return None
+        raise ValueError(f"Unknown player name {name}.")
 
     def won_point(self, name):
         player = self._get_player(name)
