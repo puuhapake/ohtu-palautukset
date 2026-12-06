@@ -66,8 +66,7 @@ class Kayttoliittyma:
 
         edellinen = 0
         if komento is Komento.KUMOA and self._history:
-            edellinen = self._history[-1]
-            self._history = self._history[:-1]
+            edellinen = self._history.pop()
         else:
             self._history.append(app.arvo())
 
