@@ -66,3 +66,26 @@ class Not:
     
     def test(self, player):
         return not self._cond.test(player)
+
+
+class QueryBuilder:
+    def __init__(self, builder=All):
+        self._build_query = builder
+    
+    def plays_in(self, team):
+        def plays_in_query():
+            return And(self._build_query(), PlaysIn(team))
+        return QueryBuilder(plays_in_query)
+
+    def has_at_least(self, value, attr):
+        def has_at_least_query():
+            return And(self._build_query(), HasAtLeast(value, attr))
+        return QueryBuilder(has_at_least_query)
+
+    def has_fewer_than(self, value, attr):
+        def has_fewer_than_query():
+            return And(self._build_query(), HasFewerThan(value, attr))
+        return QueryBuilder(has_fewer_than_query)
+
+    def build(self):
+        return self._build_query()
