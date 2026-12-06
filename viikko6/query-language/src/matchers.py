@@ -72,6 +72,11 @@ class QueryBuilder:
     def __init__(self, builder=All):
         self._build_query = builder
     
+    def one_of(self, *queries):
+        def one_of_queries():
+            return And(self._build_query(), Or(*[q.build() for q in queries]))
+        return QueryBuilder(one_of_queries)
+
     def plays_in(self, team):
         def plays_in_query():
             return And(self._build_query(), PlaysIn(team))
