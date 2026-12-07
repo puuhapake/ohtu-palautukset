@@ -77,6 +77,11 @@ class QueryBuilder:
             return And(self._build_query(), Or(*[q.build() for q in queries]))
         return QueryBuilder(one_of_queries)
 
+    def and_query(self, query):
+        def and_query_builder():
+            return And(self._build_query(), query.build())
+        return QueryBuilder(and_query_builder)
+
     def plays_in(self, team):
         def plays_in_query():
             return And(self._build_query(), PlaysIn(team))
@@ -91,6 +96,11 @@ class QueryBuilder:
         def has_fewer_than_query():
             return And(self._build_query(), HasFewerThan(value, attr))
         return QueryBuilder(has_fewer_than_query)
+
+    def negate(self):
+        def negated_query():
+            return Not(self._build_query())
+        return QueryBuilder(negated_query)
 
     def build(self):
         return self._build_query()
